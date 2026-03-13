@@ -2,7 +2,7 @@
   "products": [
     {
       "id": "tshirt",
-      "name": "BAILE T-Shirt",
+      "name": "SOCKS",
       "price": "3500",
       "currency": "JPY",
       "image": "merch/tshirt.svg",
