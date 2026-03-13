@@ -1,6 +1,6 @@
 backend:
   name: github
-  repo: owner/repo-name  # Replace with your GitHub org/repo
+  repo: jday54/baile-event  # Replace with your GitHub org/repo
   branch: main
 
 media_folder: "static/uploads"

@@ -4,10 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex">
+  <!-- Decap CMS requires unsafe-eval and unsafe-inline (see github.com/decaporg/decap-cms/issues/2138) -->
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' 'unsafe-eval' https://unpkg.com https://cdn.jsdelivr.net https://identity.netlify.com; style-src 'self' 'unsafe-inline'; connect-src *; img-src * data: blob:;">
   <title>Baile CMS</title>
   <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
-  <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
 </head>
 <body>
+  <noscript>Enable JavaScript to use the CMS.</noscript>
+  <!-- v3.0.0 predates appendChild bug; defer ensures DOM is ready -->
+  <script src="https://cdn.jsdelivr.net/npm/decap-cms@3.0.0/dist/decap-cms.js" defer></script>
 </body>
 </html>
