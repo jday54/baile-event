@@ -1,0 +1,29 @@
+{
+  "poster": "feb28_event.png",
+  "venue": "/baile at Kaiki — Shibuya, Tokyo",
+  "dateDisplay": "02/28 (Sat) — Open 21:00",
+  "genres": "baile funk x techno x jersey club x footwork x cumbia x ukg x dnb x speed garage x house",
+  "lineup": [
+    { "name": "El Fappo", "insta": [{ "url": "https://www.instagram.com/tokyonator/" }] },
+    { "name": "kodoc. b2b tor! b2b mememan", "insta": [{ "url": "https://www.instagram.com/kodo_m/" }, { "url": "https://www.instagram.com/tokyogoldenmonkey/" }] },
+    { "name": "バイレファンキかけ子", "insta": [{ "url": "https://www.instagram.com/satononono/" }] },
+    { "name": "Aliceyuki b2b Restonsflex", "insta": [{ "url": "https://www.instagram.com/aliceyuki_off/" }, { "url": "https://www.instagram.com/restonsflex/" }] },
+    { "name": "ceza", "insta": [{ "url": "https://www.instagram.com/czarnogg/" }] },
+    { "name": "TToten", "insta": [{ "url": "https://www.instagram.com/ttotenmusic/" }] },
+    { "name": "6AM", "insta": [{ "url": "https://www.instagram.com/6am6am6am6am6am6am/" }] },
+    { "name": "PS2", "insta": [{ "url": "https://www.instagram.com/djps2desbloqueado/" }] }
+  ],
+  "artDirection": {
+    "name": "@vito01101",
+    "insta": "https://www.instagram.com/vito01101/"
+  },
+  "ticketAdv": "2000",
+  "ticketDoor": "3000",
+  "ticketNote": "DM @baile.tyo for advance tickets, or purchase on RA.",
+  "ticketLink": "https://ra.co/events/2365196",
+  "instaLink": "https://www.instagram.com/p/DUsUGE6EpiU/",
+  "mapLink": "https://maps.app.goo.gl/oKawjBrZqsGsCCaRA",
+  "calendarStart": "2025-02-28T21:00:00.000Z",
+  "calendarEnd": "2025-03-01T05:00:00.000Z",
+  "calendarLocation": "Kaiki, Shibuya, Tokyo"
+}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  <rect width="200" height="200" fill="#1a1a1a"/>
+  <ellipse cx="100" cy="100" rx="70" ry="25" stroke="#c41e3a" stroke-width="8" fill="none"/>
+  <ellipse cx="100" cy="100" rx="70" ry="25" stroke="#111" stroke-width="4" fill="none"/>
+  <text x="100" y="105" text-anchor="middle" fill="#c41e3a" font-family="Outfit, sans-serif" font-size="12" font-weight="600">BAILE</text>
+</svg>

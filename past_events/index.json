@@ -1,0 +1,38 @@
+[
+  {
+    "slug": "7-24-kamimeguro",
+    "title": "7-24-kamimeguro",
+    "date": "7.24",
+    "location": "Kamimeguro",
+    "label": "7.24 @ Kamimeguro",
+    "insta": "https://www.instagram.com/baile.tyo/",
+    "images": [
+      "past-event-1.png",
+      "sample_event_img.jpeg"
+    ]
+  },
+  {
+    "slug": "12-20-hven",
+    "title": "12-20-hven",
+    "date": "12/20",
+    "location": "HVEN",
+    "label": "12/20 @ HVEN",
+    "insta": "https://www.instagram.com/baile.tyo/",
+    "images": [
+      "past-event-3.png",
+      "sample_event_img.jpeg"
+    ]
+  },
+  {
+    "slug": "09-19-cube",
+    "title": "09-19-cube",
+    "date": "09.19",
+    "location": "CUBE",
+    "label": "09.19 @ CUBE",
+    "insta": "https://www.instagram.com/baile.tyo/",
+    "images": [
+      "past-event-2.png",
+      "sample_event_img.jpeg"
+    ]
+  }
+]

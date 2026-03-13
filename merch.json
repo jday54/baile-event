@@ -1,0 +1,40 @@
+{
+  "products": [
+    {
+      "id": "tshirt",
+      "name": "BAILE T-Shirt",
+      "price": "3500",
+      "currency": "JPY",
+      "image": "merch/tshirt.svg",
+      "description": "Black cotton tee with BAILE logo",
+      "link": "https://buy.stripe.com/test_6oU00ceDq9d80Wyfmf9ws02"
+    },
+    {
+      "id": "sticker",
+      "name": "BAILE Sticker Pack",
+      "price": "500",
+      "currency": "JPY",
+      "image": "merch/sticker.svg",
+      "description": "Set of 3 vinyl stickers",
+      "link": "https://buy.stripe.com/test_6oU00ceDq9d80Wyfmf9ws02"
+    },
+    {
+      "id": "bracelet",
+      "name": "BAILE Wristband",
+      "price": "800",
+      "currency": "JPY",
+      "image": "merch/bracelet.svg",
+      "description": "Silicone wristband with logo",
+      "link": "https://buy.stripe.com/test_6oU00ceDq9d80Wyfmf9ws02"
+    },
+    {
+      "id": "socks",
+      "name": "BAILE Socks",
+      "price": "2000",
+      "currency": "JPY",
+      "image": "merch/socks.svg",
+      "description": "One-size crew socks with accent stripe",
+      "link": "https://buy.stripe.com/test_6oU00ceDq9d80Wyfmf9ws02"
+    }
+  ]
+}

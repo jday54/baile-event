@@ -1,0 +1,105 @@
+backend:
+  name: github
+  repo: owner/repo-name  # Replace with your GitHub org/repo
+  branch: main
+
+media_folder: "static/uploads"
+public_folder: "/static/uploads"
+
+collections:
+  # Merch (products)
+  - label: "Merch"
+    name: "merch"
+    files:
+      - label: "Products"
+        name: "merch"
+        file: "merch.json"
+        format: "json"
+        fields:
+          - label: "Products"
+            name: "products"
+            widget: "list"
+            fields:
+              - { label: "ID", name: "id", widget: "string", hint: "Unique identifier (e.g. tshirt)" }
+              - { label: "Name", name: "name", widget: "string" }
+              - { label: "Price", name: "price", widget: "string" }
+              - { label: "Currency", name: "currency", widget: "string", default: "JPY" }
+              - { label: "Image", name: "image", widget: "image", required: false }
+              - { label: "Description", name: "description", widget: "string", required: false }
+              - { label: "Stripe Link", name: "link", widget: "string", required: false }
+
+  # Past Events
+  - label: "Past Events"
+    name: "past_events"
+    folder: "past_events"
+    create: true
+    path: "{{slug}}/event"
+    extension: "json"
+    format: "json"
+    identifier_field: "title"
+    media_folder: ""
+    public_folder: ""
+    fields:
+      - { label: "Title", name: "title", widget: "string", hint: "Used as URL slug (e.g. 09-19-cube)" }
+      - { label: "Order", name: "order", widget: "number", value_type: "int", default: 0, hint: "Display order (lower = first)" }
+      - { label: "Date", name: "date", widget: "string", hint: "e.g. 09.19 or 12/20" }
+      - { label: "Location", name: "location", widget: "string" }
+      - { label: "Label", name: "label", widget: "string", hint: "e.g. 09.19 @ CUBE" }
+      - { label: "Instagram URL", name: "insta", widget: "string", required: false }
+      - label: "Images"
+        name: "images"
+        widget: "list"
+        required: false
+        fields:
+          - { label: "Image", name: "image", widget: "image" }
+
+  # Next Event
+  - label: "Next Event"
+    name: "next_event"
+    files:
+      - label: "Next Event"
+        name: "next_event"
+        file: "content/next_event.json"
+        format: "json"
+        fields:
+          - { label: "Poster", name: "poster", widget: "image", required: false }
+          - { label: "Venue", name: "venue", widget: "string", hint: "e.g. /baile at Kaiki — Shibuya, Tokyo" }
+          - { label: "Date Display", name: "dateDisplay", widget: "string", hint: "e.g. 02/28 (Sat) — Open 21:00" }
+          - { label: "Genres", name: "genres", widget: "string", hint: "e.g. baile funk x techno x ..." }
+          - label: "Lineup"
+            name: "lineup"
+            widget: "list"
+            fields:
+              - { label: "Name", name: "name", widget: "string", hint: "Artist name(s)" }
+              - label: "Instagram"
+                name: "insta"
+                widget: "list"
+                required: false
+                fields:
+                  - { label: "URL", name: "url", widget: "string", hint: "Full Instagram URL" }
+          - label: "Art Direction"
+            name: "artDirection"
+            widget: "object"
+            fields:
+              - { label: "Name", name: "name", widget: "string" }
+              - { label: "Instagram", name: "insta", widget: "string", required: false }
+          - { label: "Ticket Adv (JPY)", name: "ticketAdv", widget: "string" }
+          - { label: "Ticket Door (JPY)", name: "ticketDoor", widget: "string" }
+          - { label: "Ticket Note", name: "ticketNote", widget: "string", required: false }
+          - { label: "Ticket Link", name: "ticketLink", widget: "string", required: false }
+          - { label: "Instagram Post Link", name: "instaLink", widget: "string", required: false }
+          - { label: "Map Link", name: "mapLink", widget: "string", required: false }
+          - { label: "Calendar Start", name: "calendarStart", widget: "datetime", hint: "ISO format for ICS" }
+          - { label: "Calendar End", name: "calendarEnd", widget: "datetime", hint: "ISO format for ICS" }
+          - { label: "Calendar Location", name: "calendarLocation", widget: "string", hint: "e.g. Kaiki, Shibuya, Tokyo" }
+
+  # What is Baile
+  - label: "What is Baile"
+    name: "what_is_baile"
+    files:
+      - label: "What is Baile"
+        name: "what_is_baile"
+        file: "content/what_is_baile.json"
+        format: "json"
+        fields:
+          - { label: "Content", name: "content", widget: "markdown" }

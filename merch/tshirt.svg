@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  <rect width="200" height="200" fill="#1a1a1a"/>
+  <path d="M60 55 L100 75 L140 55 L140 160 L60 160 Z" stroke="#c41e3a" stroke-width="3" fill="#111"/>
+  <path d="M60 55 L50 70 L50 90 L60 95" stroke="#c41e3a" stroke-width="2" fill="none"/>
+  <path d="M140 55 L150 70 L150 90 L140 95" stroke="#c41e3a" stroke-width="2" fill="none"/>
+  <text x="100" y="115" text-anchor="middle" fill="#c41e3a" font-family="Outfit, sans-serif" font-size="14" font-weight="600">BAILE</text>
+</svg>

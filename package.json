@@ -1,0 +1,7 @@
+{
+  "name": "baile-event",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build-past-events.js"
+  }
+}

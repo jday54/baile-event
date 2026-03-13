@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  <rect width="200" height="200" fill="#1a1a1a"/>
+  <circle cx="100" cy="100" r="55" stroke="#c41e3a" stroke-width="3" fill="#111"/>
+  <text x="100" y="98" text-anchor="middle" fill="#c41e3a" font-family="Outfit, sans-serif" font-size="18" font-weight="600">BAILE</text>
+  <circle cx="100" cy="100" r="55" stroke="#c41e3a" stroke-width="1" fill="none" stroke-dasharray="4 4" opacity="0.5"/>
+</svg>

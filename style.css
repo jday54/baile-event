@@ -1,0 +1,927 @@
+/* ============================================
+   Baile Event Series — messy, gritty, minimalist
+   Blacks and reds, hand-drawn aesthetic
+   ============================================ */
+
+:root {
+  --bg-dark: #0a0a0a;
+  --bg-card: #111;
+  --bg-elevated: #1a1a1a;
+  --text-primary: #f5f5f5;
+  --text-secondary: #a0a0a0;
+  --text-muted: #888;
+  --accent: #c41e3a;
+  --accent-hover: #e02545;
+  --accent-muted: rgba(196, 30, 58, 0.2);
+  --border: #2a2a2a;
+  --font-display: 'Caveat', 'Nothing You Could Do', cursive;
+  --font-body: 'Outfit', system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text-primary);
+  background: var(--bg-dark);
+  overflow-x: hidden;
+}
+
+/* Grain overlay for gritty texture */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* ============================================
+   Header & Navigation
+   ============================================ */
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 1rem 1.5rem;
+  background: rgba(10, 10, 10, 0.9);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: block;
+  text-decoration: none;
+}
+
+.logo img {
+  height: 2rem;
+  width: auto;
+  display: block;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover {
+  color: var(--accent);
+}
+
+.nav-icon {
+  display: flex;
+  align-items: center;
+}
+
+.nav-icon svg {
+  display: block;
+}
+
+.lang-switcher-wrap {
+  display: flex;
+  align-items: center;
+}
+
+.lang-switcher {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.2rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.lang-btn {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-family: var(--font-body);
+  color: var(--text-secondary);
+  background: transparent;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: color 0.2s, background 0.2s;
+}
+
+.lang-btn:hover {
+  color: var(--text-primary);
+  background: var(--accent-muted);
+}
+
+.lang-btn[aria-pressed="true"] {
+  color: var(--bg-dark);
+  background: var(--accent);
+}
+
+.lang-btn[aria-pressed="true"]:hover {
+  background: var(--accent-hover);
+}
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+}
+
+.nav-toggle span {
+  width: 24px;
+  height: 2px;
+  background: var(--text-primary);
+}
+
+@media (max-width: 600px) {
+  .nav-links {
+    display: none;
+  }
+
+  .nav-links.is-open {
+    display: flex;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    background: var(--bg-dark);
+    padding: 1.5rem;
+    gap: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+/* ============================================
+   Hero Section
+   ============================================ */
+
+.hero {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8rem 1.5rem 4rem;
+  position: relative;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 40% at 50% 50%, var(--accent-muted) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+.hero-title {
+  margin: 0 0 0.5rem;
+}
+
+.hero-title img {
+  max-width: min(90vw, 480px);
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.hero-tagline {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  margin: 0;
+  max-width: 400px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ============================================
+   Next Event Section
+   ============================================ */
+
+.next-event {
+  padding: 4rem 1.5rem 6rem;
+  background: var(--bg-card);
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.section-title {
+  font-family: var(--font-body);
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 700;
+  color: var(--accent);
+  margin: 0 0 2rem;
+  text-align: center;
+  transform: rotate(-1deg);
+}
+
+.event-genres {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-align: center;
+  margin-bottom: 2rem;
+  line-height: 1.5;
+}
+
+.event-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.event-poster {
+  position: sticky;
+  top: 6rem;
+}
+
+.event-poster img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 2px solid var(--border);
+}
+
+.event-details h3 {
+  font-size: 1.25rem;
+  margin: 0 0 0.5rem;
+  color: var(--text-primary);
+}
+
+.event-date-box {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin-bottom: 1.5rem;
+  padding: 0.75rem 1.25rem;
+  border: 2px solid var(--accent);
+  background: var(--accent-muted);
+}
+
+.event-date {
+  font-size: 1.1rem;
+  color: var(--accent);
+  margin: 0;
+}
+
+.event-calendar-dropdown {
+  position: relative;
+}
+
+.event-calendar-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-family: var(--font-body);
+  color: var(--bg-dark);
+  background: var(--accent);
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.event-calendar-btn:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+.event-calendar-btn[aria-expanded="true"] {
+  background: var(--accent-hover);
+}
+
+.event-calendar-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.event-calendar-chevron {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  margin-left: 0.2rem;
+}
+
+.event-calendar-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: 0.25rem;
+  min-width: 160px;
+  padding: 0.25rem 0;
+  background: var(--bg-elevated);
+  border: 2px solid var(--accent);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  z-index: 50;
+  display: none;
+}
+
+.event-calendar-dropdown.is-open .event-calendar-menu {
+  display: block;
+}
+
+.event-calendar-menu a,
+.event-calendar-menu button {
+  display: block;
+  width: 100%;
+  padding: 0.5rem 1rem;
+  font-size: 0.85rem;
+  font-family: var(--font-body);
+  text-align: left;
+  color: var(--text-primary);
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.event-calendar-menu a:hover,
+.event-calendar-menu button:hover {
+  background: var(--accent-muted);
+}
+
+.event-calendar-ics {
+  appearance: none;
+}
+
+.event-lineup h4 {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  margin: 0 0 0.75rem;
+}
+
+.event-lineup ul {
+  list-style: none;
+  margin: 0 0 1.5rem;
+  padding: 0;
+}
+
+.event-lineup li {
+  margin-bottom: 0.5rem;
+  color: var(--text-secondary);
+}
+
+.event-lineup a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.event-lineup a:hover {
+  text-decoration: underline;
+}
+
+.event-art-direction {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin: 0 0 1.5rem;
+}
+
+.event-art-direction a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.event-tickets {
+  margin-bottom: 1.5rem;
+}
+
+.event-tickets p {
+  margin: 0 0 0.25rem;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.event-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 2px solid var(--accent);
+  transition: all 0.2s;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--bg-dark);
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--accent);
+}
+
+.btn-secondary:hover {
+  background: var(--accent-muted);
+}
+
+/* ============================================
+   What is Baile Section
+   ============================================ */
+
+.what-is-baile {
+  padding: 6rem 1.5rem;
+  background: var(--bg-dark);
+}
+
+.what-is-baile-content {
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+/* ============================================
+   Notify Me Section
+   ============================================ */
+
+.notify {
+  padding: 6rem 1.5rem;
+  background: var(--bg-dark);
+}
+
+.notify-intro {
+  text-align: center;
+  color: var(--text-secondary);
+  margin: 0 0 2rem;
+}
+
+.notify-honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.notify-form {
+  max-width: 400px;
+  margin: 0 auto 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-group label {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.form-group input {
+  padding: 0.75rem 1rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  background: var(--bg-elevated);
+  border: 2px solid var(--border);
+  color: var(--text-primary);
+}
+
+.form-group input::placeholder {
+  color: var(--text-muted);
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.notify-form .btn {
+  align-self: flex-start;
+}
+
+.notify-note {
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* ============================================
+   Merch Section
+   ============================================ */
+
+.merch {
+  padding: 6rem 1.5rem;
+  background: var(--bg-card);
+}
+
+.merch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.5rem;
+}
+
+.merch-card {
+  background: var(--bg-card);
+  border: 2px solid var(--border);
+  overflow: hidden;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.merch-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.merch-card-image {
+  aspect-ratio: 1;
+  background: var(--bg-elevated);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.merch-card-image.merch-card-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  color: var(--text-muted);
+}
+
+.merch-card-body {
+  padding: 1rem;
+}
+
+.merch-card-name {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 0.25rem;
+}
+
+.merch-card-description {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin: 0 0 0.5rem;
+}
+
+.merch-card-price {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin: 0 0 0.75rem;
+}
+
+.merch-card-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-family: var(--font-body);
+  color: var(--bg-dark);
+  background: var(--accent);
+  border: none;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.merch-card-link:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+/* ============================================
+   Past Events Section
+   ============================================ */
+
+.past-events {
+  padding: 6rem 1.5rem;
+  background: var(--bg-card);
+}
+
+.past-events-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.past-event-card {
+  position: relative;
+  aspect-ratio: 4/3;
+  border: 2px dashed var(--border);
+  overflow: hidden;
+}
+
+.past-event-carousel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.past-event-slides {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.past-event-slide {
+  position: absolute;
+  inset: 0;
+  background-color: var(--bg-elevated);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.past-event-slide.is-active {
+  opacity: 1;
+  z-index: 1;
+}
+
+.past-event-carousel-btns {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 0.5rem;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.past-event-carousel-btn {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-family: var(--font-body);
+  color: var(--bg-dark);
+  background: var(--accent);
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.past-event-carousel-btn:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+.past-event-carousel-btn.is-hidden {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.past-event-label {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 0.75rem 1rem;
+  background: rgba(0, 0, 0, 0.7);
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  z-index: 2;
+}
+
+.past-event-label a {
+  color: inherit;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.past-event-label a:hover {
+  color: var(--accent);
+}
+
+.past-event-instagram-icon {
+  flex-shrink: 0;
+  opacity: 0.9;
+}
+
+/* ============================================
+   Footer
+   ============================================ */
+
+.footer {
+  padding: 2rem 1.5rem;
+  padding-bottom: 5rem;
+  border-top: 1px solid var(--border);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.footer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.footer-link:hover {
+  color: var(--accent-hover);
+}
+
+.footer-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+/* ============================================
+   Audio Player Bar (sticky footer)
+   ============================================ */
+
+.audio-player-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 0.75rem 1.5rem;
+  background: var(--bg-card);
+  border-top: 2px solid var(--accent);
+}
+
+.audio-player-text {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.audio-player-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.audio-player-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background: var(--accent);
+  border: none;
+  border-radius: 50%;
+  color: var(--bg-dark);
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.audio-player-btn:hover {
+  background: var(--accent-hover);
+  transform: scale(1.05);
+}
+
+.audio-player-btn.playing {
+  background: var(--accent-hover);
+}
+
+.audio-player-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.audio-player-btn .audio-player-icon.pause-icon {
+  display: none;
+}
+
+.audio-player-btn.playing .audio-player-icon.play-icon {
+  display: none;
+}
+
+.audio-player-btn.playing .audio-player-icon.pause-icon {
+  display: block;
+}
+
+/* ============================================
+   Responsive Design
+   ============================================ */
+
+@media (max-width: 900px) {
+  .event-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .event-poster {
+    position: static;
+  }
+
+  .event-poster img {
+    max-width: 400px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .nav-toggle {
+    display: flex;
+  }
+
+  .hero {
+    padding: 6rem 1.5rem 3rem;
+  }
+
+  .past-events-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .event-ctas {
+    flex-direction: column;
+  }
+
+  .event-ctas .btn {
+    width: 100%;
+    text-align: center;
+  }
+}
